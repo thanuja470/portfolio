@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact | Thanuja</title>
+  <link rel="stylesheet" href="../css files/contacts.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header>
+    <nav class="navbar">
+      <div class="logo">Thanuja</div>
+      <ul class="nav-links">
+        <li><a href="../html files/index.html">Home</a></li>
+        <li><a href="../html files/about.html">About</a></li>
+        <li><a href="../html files/projects.html">Projects</a></li>
+        <li><a href="../html files/contact.html" class="active">Contact</a></li>
+        <a href="https://thanujaresume.s3.eu-north-1.amazonaws.com/Thanuja_Resume+(2).pdf" 
+           download class="resume-btn" target="_blank">Resume</a>
+      </ul>
+    </nav>
+  </header>
+
+
+  <!-- Contact Section -->
+  <section class="contact-section">
+    <div class="contact-container">
+
+      <h1>Contact Me</h1>
+      <p class="contact-subtitle">Feel free to reach out. I would love to connect with you!</p>
+
+      <div class="contact-wrapper">
+
+        <!-- Left: Contact Info -->
+        <div class="contact-info">
+          <h2>Get in Touch</h2>
+          <p><strong>Email:</strong> thanujapalavarapu@gmail.com</p>
+          <p><strong>Phone:</strong> 8712166248</p>
+          <p><strong>Location:</strong> Hyderabad</p>
+
+          <div class="social-links">
+            <a href="https://github.com/" target="_blank">GitHub</a>
+            <a href="" target="_blank">LinkedIn</a>
+            <a href="mailto:thanujapalavarapu@gmail.com">Mail</a>
+          </div>
+        </div>
+
+        <!-- Right: Contact Form -->
+        <div class="contact-form">
+          <form id="contactForm">
+  <input type="text" id="name" placeholder="Your Name" required>
+  <input type="email" id="email" placeholder="Your Email" required>
+  <textarea id="message" placeholder="Your Message" required></textarea>
+  <button type="submit" class="btn">Send Message</button>
+         </form>
+
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 Thanuja | All Rights Reserved</p>
+  </footer>
+<script>
+document.getElementById("contactForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+
+    console.log("Form submitted");  // CHECK THIS IN CONSOLE
+
+    let data = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        message: document.getElementById("message").value
+    };
+
+    const response = await fetch("http://localhost:5000/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    });
+
+    const result = await response.json();
+    alert(result.message);
+});
+</script>
+
+
+
+</body>
+</html>
